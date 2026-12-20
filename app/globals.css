@@ -61,6 +61,23 @@ body {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.curtain-mandala {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  animation: slowSpin 18s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.45));
+}
+
 .open-btn {
   margin-top: 22px;
   padding: 13px 28px;

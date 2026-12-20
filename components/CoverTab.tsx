@@ -38,15 +38,34 @@ export default function CoverTab({ whatsappUrl, onViewItinerary }: CoverTabProps
 
   return (
     <section className="heritage-card" style={{ textAlign: 'center' }}>
-      <span className="day-pill">{wedding.couple.tagline}</span>
-      <h1 className="serif" style={{ fontSize: 42, marginTop: 14, color: '#4A0E1B', lineHeight: 1.1 }}>
-        {wedding.couple.groom} &amp; {wedding.couple.bride}
-      </h1>
-      <p style={{ fontSize: 13, fontWeight: 600, color: '#7C2D12', marginTop: 6 }}>
-        {wedding.couple.dateRange} &bull; {wedding.couple.city}
-      </p>
-      <p style={{ fontSize: 13, color: '#4B5563', marginTop: 14, lineHeight: 1.6 }}>
+      <div style={{ fontSize: 13, fontWeight: 700, color: '#8A1C2E', marginBottom: 6 }}>
+        {wedding.couple.invocation}
+      </div>
+      <p style={{ fontSize: 11.5, color: '#6B4F3A', fontWeight: 600, letterSpacing: '0.04em' }}>
         {wedding.couple.blessing}
+      </p>
+
+      <div style={{ marginTop: 14 }}>
+        <h1 className="serif" style={{ fontSize: 32, color: '#4A0E1B', lineHeight: 1.15 }}>
+          {wedding.couple.groomFull}
+        </h1>
+        <p style={{ fontSize: 11.5, color: '#57534E', marginTop: 2 }}>{wedding.couple.groomParents}</p>
+
+        <div className="serif" style={{ fontSize: 22, color: '#B8891E', margin: '6px 0', fontWeight: 700 }}>
+          &amp;
+        </div>
+
+        <h2 className="serif" style={{ fontSize: 32, color: '#4A0E1B', lineHeight: 1.15 }}>
+          {wedding.couple.brideFull}
+        </h2>
+        <p style={{ fontSize: 11.5, color: '#57534E', marginTop: 2 }}>{wedding.couple.brideParents}</p>
+      </div>
+
+      <p style={{ fontSize: 12.5, color: '#4B5563', marginTop: 14, lineHeight: 1.55, fontStyle: 'italic' }}>
+        {wedding.couple.inviteLine}
+      </p>
+      <p style={{ fontSize: 12.5, fontWeight: 700, color: '#7C2D12', marginTop: 8 }}>
+        {wedding.couple.dateRange} &bull; {wedding.couple.city}
       </p>
 
       <div className="countdown-grid">

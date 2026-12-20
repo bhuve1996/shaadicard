@@ -1,14 +1,18 @@
 {
   "couple": {
+    "invocation": "|| श्री गणेशाय नमः ||",
     "groom": "Bhuvesh",
     "bride": "Harsha",
     "groomFull": "Bhuvesh Singla",
+    "groomParents": "Son of Smt. Neelam Rani & Sh. Vinod Kumar",
     "brideFull": "Harsha Aggarwal",
+    "brideParents": "Daughter of Smt. Usha Devi & Sh. Banwari Lal",
     "tagline": "Udaipur Heritage Wedding",
     "weddingDateISO": "2027-02-24T17:00:00+05:30",
     "dateRange": "22 – 24 Feb 2027",
     "city": "New Delhi",
-    "blessing": "With the blessings of our families, we joyfully invite you to celebrate our wedding festivities."
+    "blessing": "With the blessings of our families",
+    "inviteLine": "Cordially invite you to join us in celebrating their wedding festivities"
   },
   "share": {
     "url": "https://shaadicard-orcin.vercel.app",
