@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import wedding from '@/data/wedding.json';
 import { useWeddingAudio } from '@/lib/useWeddingAudio';
 import CurtainCover from '@/components/CurtainCover';
@@ -8,10 +8,16 @@ import FloatingBar from '@/components/FloatingBar';
 import CoverTab from '@/components/CoverTab';
 import EventCard from '@/components/EventCard';
 
+const THEMES = ['cover', 'day1', 'day2', 'day3'] as const;
+
 export default function WeddingInvite() {
   const [curtainOpen, setCurtainOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<number>(0);
   const { isPlaying, startMusic, toggleMusic } = useWeddingAudio();
+
+  useEffect(() => {
+    document.body.dataset.theme = THEMES[activeTab] ?? 'cover';
+  }, [activeTab]);
 
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
     `${wedding.share.whatsappText} ${wedding.share.url}`
