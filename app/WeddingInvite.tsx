@@ -21,6 +21,11 @@ export default function WeddingInvite() {
 
   return (
     <>
+      <div
+        id="yt-bg-player"
+        aria-hidden="true"
+        style={{ position: 'fixed', width: 1, height: 1, opacity: 0, pointerEvents: 'none', bottom: 0, left: 0 }}
+      />
       <CurtainCover
         open={curtainOpen}
         onOpen={() => {
