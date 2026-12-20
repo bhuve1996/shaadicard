@@ -1225,13 +1225,13 @@
         </div>
 
         <div class="haldi-card">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span class="badge-cobalt">Morning</span>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <span class="badge-cobalt">Morning Ceremony</span>
             <span style="font-size: 11px; font-weight: 700; color: #DB2777;">10:30 AM onwards</span>
           </div>
 
-          <h2 class="haldi-title">Haldi Ceremony</h2>
-          <p style="font-size: 11px; color: #475569; margin-top: 2px; font-weight: 500;">Followed by Festive Lunch</p>
+          <h2 class="haldi-title" style="margin-top: 8px;">Haldi Ceremony</h2>
+          <p style="font-size: 11.5px; color: #475569; margin-top: 2px; font-weight: 500;">Followed by Festive Lunch</p>
 
           <div style="display: flex; align-items: center; justify-content: space-between; margin: 12px 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.72); border: 1px solid rgba(219,39,119,0.2);">
             <span style="font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #334155;">Dress Code</span>
@@ -1255,13 +1255,13 @@
         <div class="day2-divider">Evening Gala</div>
 
         <div class="ring-card">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="padding: 4px 10px; border-radius: 999px; background: rgba(226,212,186,0.16); border: 1px solid rgba(226,212,186,0.4); color: #E2D4BA; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;">Evening</span>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <span style="padding: 4px 10px; border-radius: 999px; background: rgba(226,212,186,0.16); border: 1px solid rgba(226,212,186,0.4); color: #E2D4BA; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;">Evening Gala</span>
             <span style="font-size: 11px; font-weight: 700; color: #E2D4BA;">5:00 PM onwards</span>
           </div>
 
-          <h3 class="ring-title">Lagan Tikka, God Bharai &amp; Ring Ceremony</h3>
-          <p style="font-size: 11px; color: rgba(226,212,186,0.85); margin-top: 3px;">Followed by Grand Dinner</p>
+          <h3 class="ring-title" style="margin-top: 8px;">Lagan Tikka, God Bharai &amp; Ring Ceremony</h3>
+          <p style="font-size: 11.5px; color: rgba(226,212,186,0.88); margin-top: 3px;">Followed by Grand Dinner</p>
 
           <div style="display: flex; align-items: center; justify-content: space-between; margin: 12px 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(226,212,186,0.28);">
             <span style="font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #E2D4BA;">Dress Code</span>
@@ -1397,18 +1397,38 @@
     })();
 
     // =========================================================================
-    // 2. AUDIBLE & RELIABLE WEB AUDIO API FLUTE / SANTOOR SYNTHESIZER
+    // =========================================================================
+    // 2. UDAIPUR HERITAGE RAAG YAMAN — FLUTE, SANTOOR & TANPURA SYNTHESIZER
     // =========================================================================
     let audioCtx = null;
     let masterGain = null;
+    let reverbNode = null;
     let isPlaying = false;
     let melodyTimer = null;
     let droneNodes = [];
     let noteStep = 0;
 
-    // Warm Indian pentatonic scale (Raag Bhupali: Sa Re Ga Pa Dha Sa' Re')
-    const santoorNotes = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25];
-    const melodyPattern = [0, 2, 3, 4, 5, 4, 3, 2, 1, 2, 3, 0, 3, 4, 5, 6, 5, 4, 3, 2, 1, 0];
+    // Raag Yaman (auspicious evening/wedding raga): Ni(B3) Sa(C4) Re(D4) Ga(E4) Ma#(F#4) Pa(G4) Dha(A4) Ni(B4) Sa'(C5)
+    const yamanScale = {
+      N3: 246.94,
+      S4: 261.63,
+      R4: 293.66,
+      G4: 329.63,
+      M4: 369.99,
+      P4: 392.00,
+      D4: 440.00,
+      N4: 493.88,
+      S5: 523.25
+    };
+
+    // Expressive wedding melody phrasing with durations (in beats)
+    const melodyPhrase = [
+      { n: 'N3', d: 0.8 }, { n: 'R4', d: 0.8 }, { n: 'G4', d: 1.2 }, { n: 'M4', d: 0.8 },
+      { n: 'P4', d: 1.4 }, { n: 'G4', d: 0.8 }, { n: 'R4', d: 0.8 }, { n: 'S4', d: 1.6 },
+      { n: 'P4', d: 0.8 }, { n: 'D4', d: 0.8 }, { n: 'N4', d: 1.0 }, { n: 'S5', d: 1.6 },
+      { n: 'N4', d: 0.8 }, { n: 'D4', d: 0.8 }, { n: 'P4', d: 1.2 }, { n: 'M4', d: 0.8 },
+      { n: 'G4', d: 1.0 }, { n: 'R4', d: 0.8 }, { n: 'S4', d: 2.0 }
+    ];
 
     const musicBtn = document.getElementById('musicToggleBtn');
     const musicLabel = document.getElementById('musicLabel');
@@ -1418,15 +1438,35 @@
       musicLabel.textContent = playing ? 'Sound: ON' : 'Sound: OFF';
     }
 
+    function createSoftReverb(ctx) {
+      const delay = ctx.createDelay();
+      delay.delayTime.setValueAtTime(0.32, ctx.currentTime);
+      const feedback = ctx.createGain();
+      feedback.gain.setValueAtTime(0.28, ctx.currentTime);
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1400, ctx.currentTime);
+
+      delay.connect(filter);
+      filter.connect(feedback);
+      feedback.connect(delay);
+      return delay;
+    }
+
     function ensureAudioContext() {
       if (!audioCtx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
         audioCtx = new AudioCtx();
         masterGain = audioCtx.createGain();
-        // Comfortable, clearly audible master volume (0.35)
-        masterGain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+        masterGain.gain.setValueAtTime(0.32, audioCtx.currentTime);
         masterGain.connect(audioCtx.destination);
+
+        reverbNode = createSoftReverb(audioCtx);
+        const wetGain = audioCtx.createGain();
+        wetGain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+        reverbNode.connect(wetGain);
+        wetGain.connect(masterGain);
       }
       if (audioCtx.state === 'suspended') {
         audioCtx.resume().catch(() => {});
@@ -1434,46 +1474,62 @@
       return audioCtx;
     }
 
-    function playSantoorFluteNote() {
+    function scheduleNextNote() {
       if (!isPlaying || !audioCtx || !masterGain) return;
-      const now = audioCtx.currentTime;
-      const freq = santoorNotes[melodyPattern[noteStep % melodyPattern.length]];
+      const item = melodyPhrase[noteStep % melodyPhrase.length];
       noteStep++;
 
-      // 1) Flute-like warm triangle + subtle sine harmonic
+      const now = audioCtx.currentTime;
+      const freq = yamanScale[item.n];
+      const dur = item.d * 0.65;
+
+      // Warm Bansuri (flute) + subtle Santoor shimmer
       const oscMain = audioCtx.createOscillator();
       const oscHarm = audioCtx.createOscillator();
+      const vib = audioCtx.createOscillator();
+      const vibGain = audioCtx.createGain();
       const noteGain = audioCtx.createGain();
       const filter = audioCtx.createBiquadFilter();
 
-      oscMain.type = 'triangle';
+      oscMain.type = 'sine';
       oscMain.frequency.setValueAtTime(freq, now);
 
-      oscHarm.type = 'sine';
-      oscHarm.frequency.setValueAtTime(freq * 2, now); // soft octave shimmer (santoor)
+      oscHarm.type = 'triangle';
+      oscHarm.frequency.setValueAtTime(freq * 2, now);
+
+      // Gentle expressive vibrato
+      vib.frequency.setValueAtTime(4.8, now);
+      vibGain.gain.setValueAtTime(2.5, now);
+      vib.connect(vibGain);
+      vibGain.connect(oscMain.frequency);
 
       const harmGain = audioCtx.createGain();
-      harmGain.gain.setValueAtTime(0.18, now);
+      harmGain.gain.setValueAtTime(0.12, now);
 
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(2200, now);
+      filter.frequency.setValueAtTime(1900, now);
 
-      // Expressive plucked-santoor / flute envelope
       noteGain.gain.setValueAtTime(0.001, now);
-      noteGain.gain.linearRampToValueAtTime(0.45, now + 0.045);
-      noteGain.gain.exponentialRampToValueAtTime(0.12, now + 0.55);
-      noteGain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+      noteGain.gain.linearRampToValueAtTime(0.38, now + 0.09);
+      noteGain.gain.exponentialRampToValueAtTime(0.14, now + dur * 0.65);
+      noteGain.gain.exponentialRampToValueAtTime(0.001, now + dur + 0.45);
 
       oscMain.connect(filter);
       oscHarm.connect(harmGain);
       harmGain.connect(filter);
       filter.connect(noteGain);
+
       noteGain.connect(masterGain);
+      if (reverbNode) noteGain.connect(reverbNode);
 
       oscMain.start(now);
       oscHarm.start(now);
-      oscMain.stop(now + 1.4);
-      oscHarm.stop(now + 1.4);
+      vib.start(now);
+      oscMain.stop(now + dur + 0.5);
+      oscHarm.stop(now + dur + 0.5);
+      vib.stop(now + dur + 0.5);
+
+      melodyTimer = setTimeout(scheduleNextNote, dur * 1000);
     }
 
     function startMusic() {
@@ -1481,7 +1537,6 @@
         const ctx = ensureAudioContext();
         if (!ctx) return;
 
-        // Always resume synchronously inside the user gesture
         if (ctx.state === 'suspended') {
           ctx.resume();
         }
@@ -1494,19 +1549,19 @@
         isPlaying = true;
         updateMusicUI(true);
 
-        // Warm Tanpura drone (D3 & A3)
+        // Warm Tanpura drone (C3 & G3 for Raag Yaman)
         const d1 = ctx.createOscillator();
         const d2 = ctx.createOscillator();
         const dGain = ctx.createGain();
         d1.type = 'triangle';
         d2.type = 'sine';
-        d1.frequency.setValueAtTime(146.83, ctx.currentTime); // D3 (Sa)
-        d2.frequency.setValueAtTime(220.00, ctx.currentTime); // A3 (Pa)
-        dGain.gain.setValueAtTime(0.14, ctx.currentTime);
+        d1.frequency.setValueAtTime(130.81, ctx.currentTime); // C3 (Sa)
+        d2.frequency.setValueAtTime(196.00, ctx.currentTime); // G3 (Pa)
+        dGain.gain.setValueAtTime(0.12, ctx.currentTime);
 
         const dFilter = ctx.createBiquadFilter();
         dFilter.type = 'lowpass';
-        dFilter.frequency.setValueAtTime(520, ctx.currentTime);
+        dFilter.frequency.setValueAtTime(420, ctx.currentTime);
 
         d1.connect(dFilter);
         d2.connect(dFilter);
@@ -1516,9 +1571,7 @@
         d2.start();
         droneNodes = [d1, d2];
 
-        // Start melodic loop immediately
-        playSantoorFluteNote();
-        melodyTimer = setInterval(playSantoorFluteNote, 680);
+        scheduleNextNote();
       } catch (err) {
         isPlaying = false;
         updateMusicUI(false);
@@ -1528,7 +1581,7 @@
     function stopMusic() {
       isPlaying = false;
       updateMusicUI(false);
-      clearInterval(melodyTimer);
+      clearTimeout(melodyTimer);
       melodyTimer = null;
       droneNodes.forEach((node) => {
         try { node.stop(); } catch (e) {}
