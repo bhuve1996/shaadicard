@@ -71,6 +71,11 @@ export default function WeddingInvite() {
               <span className="day-pill" style={{ background: 'rgba(255,255,255,0.92)', color: '#24060D' }}>
                 {activeDay.pill}
               </span>
+              {activeDay.id === 'day2' && (
+                <p style={{ fontSize: 12, color: '#F3E3B8', marginTop: 6, letterSpacing: '0.04em' }}>
+                  {activeDay.subtitle}
+                </p>
+              )}
             </div>
 
             {activeDay.events.map((ev, eIdx) => {
@@ -79,7 +84,13 @@ export default function WeddingInvite() {
 
               return (
                 <div key={ev.id}>
-                  {isDay2 && eIdx === 1 && <div className="day2-divider">Evening Gala</div>}
+                  {isDay2 && eIdx === 1 && (
+                    <div className="day2-timeline-connector">
+                      <div className="day2-timeline-line" />
+                      <div className="day2-divider">Evening Gala</div>
+                      <div className="day2-timeline-line" />
+                    </div>
+                  )}
                   <EventCard event={ev} variant={variant} />
                 </div>
               );
