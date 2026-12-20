@@ -7,6 +7,7 @@ const YOUTUBE_VIDEO_ID = '8mYeTuzBQr4';
 interface YTPlayer {
   playVideo: () => void;
   pauseVideo: () => void;
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   unMute: () => void;
   setVolume: (vol: number) => void;
   destroy: () => void;
@@ -53,10 +54,12 @@ export function useWeddingAudio() {
           playlist: YOUTUBE_VIDEO_ID,
           playsinline: 1,
           rel: 0,
+          start: 15,
         },
         events: {
           onReady: (e) => {
             e.target.setVolume(70);
+            e.target.seekTo(15, true);
             if (pendingPlayRef.current) {
               e.target.unMute();
               e.target.playVideo();
