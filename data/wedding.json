@@ -35,7 +35,12 @@
           "gcalUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhuvesh+%26+Harsha+%E2%80%94+Mehendi+%26+Sangeet&dates=20270222T113000Z/20270222T170000Z&location=Maharaja+Agrasen+Bhawan,+Paschim+Vihar,+New+Delhi+110063&details=Mehendi+%26+Sangeet+5:00+PM+onwards,+music,+dance+%26+dinner.",
           "icsStart": "20270222T113000Z",
           "icsEnd": "20270222T170000Z",
-          "icsSummary": "Bhuvesh & Harsha — Mehendi & Sangeet"
+          "icsSummary": "Bhuvesh & Harsha — Mehendi & Sangeet",
+          "timeline": [
+            { "time": "4:30 PM", "sub": "ONWARDS", "title": "Mehndi", "desc": "Evening Chai & Snacks" },
+            { "time": "7:00 PM", "sub": "ONWARDS", "title": "Jago", "desc": "Traditional celebration & dhol" },
+            { "time": "8:00 PM", "sub": "ONWARDS", "title": "Ladies Sangeet & Dinner", "desc": "Music, dance & dinner" }
+          ]
         }
       ]
     },
@@ -59,7 +64,11 @@
           "gcalUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhuvesh+%26+Harsha+%E2%80%94+Haldi&dates=20270223T050000Z/20270223T080000Z&location=Maharaja+Agrasen+Bhawan,+Paschim+Vihar,+New+Delhi+110063&details=Haldi+10:30+AM+onwards,+followed+by+Festive+Lunch.+Dress+Code:+Blue+/+Pink.",
           "icsStart": "20270223T050000Z",
           "icsEnd": "20270223T080000Z",
-          "icsSummary": "Bhuvesh & Harsha — Haldi Ceremony"
+          "icsSummary": "Bhuvesh & Harsha — Haldi Ceremony",
+          "timeline": [
+            { "time": "10:30 AM", "sub": "ONWARDS", "title": "Haldi Ceremony", "desc": "Turmeric blessings & floral shower" },
+            { "time": "1:00 PM", "sub": "ONWARDS", "title": "Festive Lunch", "desc": "Traditional delicacies & refreshments" }
+          ]
         },
         {
           "id": "ring",
@@ -74,7 +83,12 @@
           "gcalUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhuvesh+%26+Harsha+%E2%80%94+Lagan+%26+Ring+Ceremony&dates=20270223T113000Z/20270223T170000Z&location=Euphoria+Banquet,+F-3,+Opp.+Metro+Pillar+No.+310,+Udyog+Nagar,+Peeragarhi,+Delhi+110041&details=Lagan+Tikka,+God+Bharai+%26+Ring+Ceremony+5:00+PM+onwards,+followed+by+Grand+Dinner.+Dress+Code:+Indo-Western.",
           "icsStart": "20270223T113000Z",
           "icsEnd": "20270223T170000Z",
-          "icsSummary": "Bhuvesh & Harsha — Lagan & Ring Ceremony"
+          "icsSummary": "Bhuvesh & Harsha — Lagan & Ring Ceremony",
+          "timeline": [
+            { "time": "5:00 PM", "sub": "ONWARDS", "title": "Lagan Tikka & God Bharai", "desc": "Auspicious family rituals" },
+            { "time": "7:30 PM", "sub": "ONWARDS", "title": "Ring Ceremony", "desc": "Exchange of rings & celebrations" },
+            { "time": "8:30 PM", "sub": "ONWARDS", "title": "Grand Dinner", "desc": "Music, cocktails & gala feast" }
+          ]
         }
       ]
     },
@@ -98,7 +112,12 @@
           "gcalUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhuvesh+%26+Harsha+%E2%80%94+Shaadi&dates=20270224T133000Z/20270224T200000Z&location=Euphoria+Banquet,+F-3,+Opp.+Metro+Pillar+No.+310,+Udyog+Nagar,+Peeragarhi,+Delhi+110041&details=Baraat,+Varmala+%26+Pheras+7:00+PM+onwards.",
           "icsStart": "20270224T133000Z",
           "icsEnd": "20270224T200000Z",
-          "icsSummary": "Bhuvesh & Harsha — Shaadi (The Wedding Day)"
+          "icsSummary": "Bhuvesh & Harsha — Shaadi (The Wedding Day)",
+          "timeline": [
+            { "time": "7:00 PM", "sub": "ONWARDS", "title": "Sehra Bandi & Baraat", "desc": "Royal procession & welcome" },
+            { "time": "9:00 PM", "sub": "ONWARDS", "title": "Varmala", "desc": "Exchange of garlands" },
+            { "time": "10:30 PM", "sub": "ONWARDS", "title": "Pheras & Wedding Feast", "desc": "Sacred vows & celebratory dinner" }
+          ]
         }
       ]
     }

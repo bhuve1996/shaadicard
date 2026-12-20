@@ -62,6 +62,26 @@ export default function EventCard({ event, variant }: EventCardProps) {
       </h2>
       <p style={{ fontSize: 12, opacity: 0.85, marginTop: 4 }}>{event.note}</p>
 
+      {event.timeline && event.timeline.length > 0 && (
+        <div className="timeline-list">
+          {event.timeline.map((item) => (
+            <div key={item.title} className="timeline-row">
+              <div className="timeline-time">
+                <span className="timeline-time-main" style={{ color: isRing ? '#E2D4BA' : '#B8891E' }}>
+                  {item.time}
+                </span>
+                <span className="timeline-time-sub">{item.sub}</span>
+              </div>
+              <div className="timeline-bar" />
+              <div className="timeline-info">
+                <div className="timeline-title">{item.title}</div>
+                <div className="timeline-desc">{item.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       <div
         style={{
           display: 'flex',
