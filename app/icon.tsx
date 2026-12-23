@@ -14,16 +14,16 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#4A0E1B',
+          background: '#3A2447',
           border: '2px solid #D4AF37',
           borderRadius: '8px',
-          color: '#F3E3B8',
+          color: '#E6C98A',
           fontSize: 13,
           fontWeight: 700,
           fontFamily: 'serif',
         }}
       >
-        BH
+        HB
       </div>
     ),
     { ...size }

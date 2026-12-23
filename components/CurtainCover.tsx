@@ -1,44 +1,112 @@
-import wedding from '@/data/wedding.json';
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
 
 interface CurtainCoverProps {
   open: boolean;
+  isPlaying: boolean;
   onOpen: () => void;
+  onEnableSound: () => void;
 }
 
-export default function CurtainCover({ open, onOpen }: CurtainCoverProps) {
-  return (
-    <div className={`curtain ${open ? 'hidden' : ''}`}>
-      <div className="curtain-frame">
-        <svg className="curtain-mandala" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" strokeWidth="1.5" strokeDasharray="4 4" />
-          <circle cx="50" cy="50" r="32" fill="none" stroke="#F3E3B8" strokeWidth="1.2" />
-          <path
-            d="M50 8 L56 36 L84 26 L62 46 L92 50 L62 54 L84 74 L56 64 L50 92 L44 64 L16 74 L38 54 L8 50 L38 46 L16 26 L44 36 Z"
-            fill="rgba(212, 175, 55, 0.25)"
-            stroke="#D4AF37"
-            strokeWidth="1.4"
-          />
-          <circle cx="50" cy="50" r="7" fill="#D4AF37" />
-        </svg>
+export default function CurtainCover({
+  open,
+  isPlaying,
+  onOpen,
+  onEnableSound,
+}: CurtainCoverProps) {
+  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+  const [showEnterBtn, setShowEnterBtn] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
-        <div style={{ fontSize: 13, fontWeight: 600, color: '#E6C674', marginBottom: 6 }}>
-          {wedding.couple.invocation}
-        </div>
-        <div style={{ fontSize: 10.5, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#F3E3B8' }}>
-          Shubh Vivah
-        </div>
-        <h1 className="serif" style={{ fontSize: 44, marginTop: 8, color: '#FFFDF7', lineHeight: 1.1 }}>
-          {wedding.couple.groom} &amp; {wedding.couple.bride}
-        </h1>
-        <p style={{ fontSize: 13, color: '#F3E3B8', marginTop: 8 }}>
-          {wedding.couple.dateRange} &bull; {wedding.couple.city}
-        </p>
-        <p style={{ fontSize: 11.5, color: 'rgba(253,248,236,0.75)', marginTop: 12 }}>
-          Includes Wedding Music &bull; Best with Sound ON
-        </p>
-        <button type="button" className="open-btn" onClick={onOpen}>
-          Tap to Open the Book 📖
+  useEffect(() => {
+    const checkViewport = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkViewport();
+    window.addEventListener('resize', checkViewport);
+    return () => window.removeEventListener('resize', checkViewport);
+  }, []);
+
+  // Restart video from 0 whenever the cover is re-opened (e.g., Replay Intro)
+  useEffect(() => {
+    if (!open && videoRef.current) {
+      setShowEnterBtn(false);
+      videoRef.current.currentTime = 0;
+      videoRef.current.play().catch(() => {});
+    }
+  }, [open]);
+
+  // Fallback timer in case video autoplay is paused by low-power mode
+  useEffect(() => {
+    if (open) return;
+    const t = setTimeout(() => setShowEnterBtn(true), 6500);
+    return () => clearTimeout(t);
+  }, [open]);
+
+  const videoSrc =
+    isMobile === null
+      ? undefined
+      : isMobile
+      ? '/videos/intro-mobile.mp4'
+      : '/videos/intro-desktop.mp4';
+
+  return (
+    <div className={`video-intro-overlay ${open ? 'hidden' : ''}`} aria-hidden={open}>
+      {videoSrc && (
+        <video
+          ref={videoRef}
+          key={videoSrc}
+          className="video-intro-media"
+          src={videoSrc}
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          onTimeUpdate={(e) => {
+            if (e.currentTarget.currentTime >= 6.4 && !showEnterBtn) {
+              setShowEnterBtn(true);
+            }
+          }}
+          onEnded={() => {
+            onOpen();
+          }}
+        />
+      )}
+
+      <div className="video-intro-vignette" />
+
+      <div className="video-intro-controls">
+        <button
+          type="button"
+          className={`video-enter-btn ${showEnterBtn ? 'visible' : ''}`}
+          onClick={() => {
+            onEnableSound();
+            onOpen();
+          }}
+        >
+          Open Invitation &rarr;
         </button>
+
+        <div className="video-secondary-row">
+          <button
+            type="button"
+            className="video-chip"
+            onClick={onEnableSound}
+          >
+            {isPlaying ? '♪ Music: ON' : '♪ Tap for Music'}
+          </button>
+          <button
+            type="button"
+            className="video-chip"
+            onClick={() => {
+              onEnableSound();
+              onOpen();
+            }}
+          >
+            Skip Intro &rarr;
+          </button>
+        </div>
       </div>
     </div>
   );

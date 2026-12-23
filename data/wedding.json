@@ -1,47 +1,62 @@
 {
   "couple": {
     "invocation": "|| श्री गणेशाय नमः ||",
+    "monogram": "H & B",
     "groom": "Bhuvesh",
     "bride": "Harsha",
     "groomFull": "Bhuvesh Singla",
     "groomParents": "Son of Smt. Neelam Rani & Sh. Vinod Kumar",
     "brideFull": "Harsha Aggarwal",
     "brideParents": "Daughter of Smt. Usha Devi & Sh. Banwari Lal",
-    "tagline": "Udaipur Heritage Wedding",
-    "weddingDateISO": "2027-02-24T17:00:00+05:30",
-    "dateRange": "22 – 24 Feb 2027",
+    "tagline": "Lavender Silk & Champagne Gold Edition",
+    "weddingDateISO": "2027-02-24T18:30:00+05:30",
+    "dateRange": "22 – 24 February 2027",
     "city": "New Delhi",
     "blessing": "With the blessings of our families",
     "inviteLine": "Cordially invite you to join us in celebrating their wedding festivities"
   },
+  "rsvp": {
+    "groom": {
+      "label": "Groom's Side RSVP",
+      "name": "Bhuvesh Singla",
+      "phone": "+91 95305 29550",
+      "tel": "+919530529550"
+    },
+    "bride": {
+      "label": "Bride's Side RSVP",
+      "name": "Sh. Banwari Lal",
+      "phone": "+91 93502 82030",
+      "tel": "+919350282030"
+    }
+  },
   "share": {
     "url": "https://shaadicard-orcin.vercel.app",
-    "whatsappText": "You are cordially invited to the wedding celebrations of Bhuvesh & Harsha (22–24 Feb 2027, New Delhi)! View the digital invite here:"
+    "whatsappText": "You are cordially invited to the wedding celebrations of Bhuvesh Singla & Harsha Aggarwal (22–24 Feb 2027, New Delhi)! Tap to view the digital invite:"
   },
   "days": [
     {
       "id": "day1",
       "tabLabel": "Day 1",
-      "pill": "Day 01 • Monday, 22 Feb 2027",
-      "title": "Mehendi & Sangeet",
-      "subtitle": "An evening of henna, music, dance & dinner",
+      "pill": "Day 01 • Mon, 22 Feb 2027",
+      "title": "Mehndi, Jago & Sangeet",
+      "subtitle": "An evening of henna, dhol, music & dinner",
       "events": [
         {
           "id": "mehendi",
-          "badge": "Evening",
-          "time": "5:00 PM onwards",
-          "title": "Mehendi & Sangeet",
+          "badge": "Evening Celebration",
+          "time": "4:30 PM onwards",
+          "title": "Mehndi, Jago & Sangeet",
           "note": "Music, dance & dinner",
-          "dressCode": ["Emerald", "Gold"],
+          "dressCode": ["Indian Wear"],
           "venue": "Maharaja Agrasen Bhawan",
-          "address": "Paschim Vihar, New Delhi – 110063",
+          "address": "Friends Tower, A 2B Block, Paschim Vihar, New Delhi – 110063",
           "mapsUrl": "https://maps.app.goo.gl/bi29x7G6b6qcRyJq9?g_st=ic",
-          "gcalUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhuvesh+%26+Harsha+%E2%80%94+Mehendi+%26+Sangeet&dates=20270222T113000Z/20270222T170000Z&location=Maharaja+Agrasen+Bhawan,+Paschim+Vihar,+New+Delhi+110063&details=Mehendi+%26+Sangeet+5:00+PM+onwards,+music,+dance+%26+dinner.",
-          "icsStart": "20270222T113000Z",
-          "icsEnd": "20270222T170000Z",
-          "icsSummary": "Bhuvesh & Harsha — Mehendi & Sangeet",
+          "gcalUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhuvesh+%26+Harsha+%E2%80%94+Mehndi,+Jago+%26+Sangeet&dates=20270222T110000Z/20270222T173000Z&location=Maharaja+Agrasen+Bhawan,+Paschim+Vihar,+New+Delhi+110063&details=Mehndi+4:30+PM,+Jago+7:00+PM,+Ladies+Sangeet+%26+Dinner+8:00+PM.+Dress+Code:+Indian+Wear.",
+          "icsStart": "20270222T110000Z",
+          "icsEnd": "20270222T173000Z",
+          "icsSummary": "Bhuvesh & Harsha — Mehndi, Jago & Sangeet",
           "timeline": [
-            { "time": "4:30 PM", "sub": "ONWARDS", "title": "Mehndi", "desc": "Evening Chai & Snacks" },
+            { "time": "4:30 PM", "sub": "ONWARDS", "title": "Mehndi", "desc": "Evening chai & snacks" },
             { "time": "7:00 PM", "sub": "ONWARDS", "title": "Jago", "desc": "Traditional celebration & dhol" },
             { "time": "8:00 PM", "sub": "ONWARDS", "title": "Ladies Sangeet & Dinner", "desc": "Music, dance & dinner" }
           ]
@@ -51,21 +66,21 @@
     {
       "id": "day2",
       "tabLabel": "Day 2",
-      "pill": "Day 02 • Tuesday, 23 Feb 2027",
+      "pill": "Day 02 • Tue, 23 Feb 2027",
       "title": "Haldi & Ring Ceremony",
-      "subtitle": "Morning Haldi followed by Evening Gala",
+      "subtitle": "Sunlit Morning Haldi followed by Royal Evening Gala",
       "events": [
         {
           "id": "haldi",
           "badge": "Morning Ceremony",
           "time": "10:30 AM onwards",
           "title": "Haldi Ceremony",
-          "note": "Followed by Festive Lunch",
+          "note": "Lunch follows",
           "dressCode": ["Blue", "Pink"],
           "venue": "Maharaja Agrasen Bhawan",
-          "address": "Paschim Vihar, New Delhi – 110063",
+          "address": "Friends Tower, A 2B Block, Paschim Vihar, New Delhi – 110063",
           "mapsUrl": "https://maps.app.goo.gl/bi29x7G6b6qcRyJq9?g_st=ic",
-          "gcalUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhuvesh+%26+Harsha+%E2%80%94+Haldi&dates=20270223T050000Z/20270223T080000Z&location=Maharaja+Agrasen+Bhawan,+Paschim+Vihar,+New+Delhi+110063&details=Haldi+10:30+AM+onwards,+followed+by+Festive+Lunch.+Dress+Code:+Blue+/+Pink.",
+          "gcalUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhuvesh+%26+Harsha+%E2%80%94+Haldi&dates=20270223T050000Z/20270223T080000Z&location=Maharaja+Agrasen+Bhawan,+Paschim+Vihar,+New+Delhi+110063&details=Haldi+10:30+AM+onwards,+lunch+follows.+Dress+Code:+Blue+/+Pink.",
           "icsStart": "20270223T050000Z",
           "icsEnd": "20270223T080000Z",
           "icsSummary": "Bhuvesh & Harsha — Haldi Ceremony",
@@ -79,19 +94,18 @@
           "badge": "Evening Gala",
           "time": "5:00 PM onwards",
           "title": "Lagan Tikka, God Bharai & Ring Ceremony",
-          "note": "Followed by Grand Dinner",
+          "note": "Dinner follows",
           "dressCode": ["Indo-Western"],
           "venue": "Euphoria Banquet",
           "address": "F-3, Opp. Metro Pillar No. 310, Udyog Nagar, Peeragarhi, Delhi – 110041",
           "mapsUrl": "https://maps.app.goo.gl/zygEVgPTEAQtaSb59?g_st=ic",
-          "gcalUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhuvesh+%26+Harsha+%E2%80%94+Lagan+%26+Ring+Ceremony&dates=20270223T113000Z/20270223T170000Z&location=Euphoria+Banquet,+F-3,+Opp.+Metro+Pillar+No.+310,+Udyog+Nagar,+Peeragarhi,+Delhi+110041&details=Lagan+Tikka,+God+Bharai+%26+Ring+Ceremony+5:00+PM+onwards,+followed+by+Grand+Dinner.+Dress+Code:+Indo-Western.",
+          "gcalUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhuvesh+%26+Harsha+%E2%80%94+Lagan+%26+Ring+Ceremony&dates=20270223T113000Z/20270223T170000Z&location=Euphoria+Banquet,+Peeragarhi,+Delhi+110041&details=Lagan+Tikka,+God+Bharai+%26+Ring+Ceremony+5:00+PM+onwards,+dinner+follows.+Dress+Code:+Indo-Western.",
           "icsStart": "20270223T113000Z",
           "icsEnd": "20270223T170000Z",
-          "icsSummary": "Bhuvesh & Harsha — Lagan & Ring Ceremony",
+          "icsSummary": "Bhuvesh & Harsha — Lagan Tikka & Ring Ceremony",
           "timeline": [
             { "time": "5:00 PM", "sub": "ONWARDS", "title": "Lagan Tikka & God Bharai", "desc": "Auspicious family rituals" },
-            { "time": "7:30 PM", "sub": "ONWARDS", "title": "Ring Ceremony", "desc": "Exchange of rings & celebrations" },
-            { "time": "8:30 PM", "sub": "ONWARDS", "title": "Grand Dinner", "desc": "Music, cocktails & gala feast" }
+            { "time": "7:30 PM", "sub": "ONWARDS", "title": "Ring Ceremony & Dinner", "desc": "Exchange of rings & grand feast" }
           ]
         }
       ]
@@ -99,28 +113,30 @@
     {
       "id": "day3",
       "tabLabel": "Day 3",
-      "pill": "Day 03 • Wednesday, 24 Feb 2027",
+      "pill": "Day 03 • Wed, 24 Feb 2027",
       "title": "Shaadi — The Wedding Day",
-      "subtitle": "Baraat, Varmala & Pheras",
+      "subtitle": "Bhaat, Sehra Bandi, Baraat, Varmala & Pheras",
       "events": [
         {
           "id": "shaadi",
-          "badge": "Wedding",
-          "time": "7:00 PM onwards",
-          "title": "Baraat, Varmala & Pheras",
-          "note": "Followed by Wedding Feast",
+          "badge": "Wedding Day",
+          "time": "9:30 AM onwards",
+          "title": "Shaadi — The Wedding Day",
+          "note": "Bhaat & Sehra Bandi at Maharaja Agrasen Bhawan • Baraat & Shaadi at JMD Palace",
           "dressCode": ["Royal Ethnic"],
-          "venue": "Euphoria Banquet",
-          "address": "F-3, Opp. Metro Pillar No. 310, Udyog Nagar, Peeragarhi, Delhi – 110041",
-          "mapsUrl": "https://maps.app.goo.gl/zygEVgPTEAQtaSb59?g_st=ic",
-          "gcalUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhuvesh+%26+Harsha+%E2%80%94+Shaadi&dates=20270224T133000Z/20270224T200000Z&location=Euphoria+Banquet,+F-3,+Opp.+Metro+Pillar+No.+310,+Udyog+Nagar,+Peeragarhi,+Delhi+110041&details=Baraat,+Varmala+%26+Pheras+7:00+PM+onwards.",
-          "icsStart": "20270224T133000Z",
+          "venue": "JMD Palace",
+          "address": "Japani Park, Opp. Transport Authority, Sector 12, Rohini, Delhi – 110085",
+          "mapsUrl": "https://maps.google.com/?q=JMD+Palace+Japani+Park+Sector+12+Rohini+Delhi+110085",
+          "gcalUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhuvesh+%26+Harsha+%E2%80%94+Shaadi&dates=20270224T130000Z/20270224T200000Z&location=JMD+Palace,+Sector+12,+Rohini,+Delhi+110085&details=Bhaat+9:30+AM,+Sehra+Bandi+2:30+PM,+Baraat+6:30+PM,+Varmala+8:00+PM,+Pheras+%26+Vidaai+9:00+PM+onwards.",
+          "icsStart": "20270224T130000Z",
           "icsEnd": "20270224T200000Z",
           "icsSummary": "Bhuvesh & Harsha — Shaadi (The Wedding Day)",
           "timeline": [
-            { "time": "7:00 PM", "sub": "ONWARDS", "title": "Sehra Bandi & Baraat", "desc": "Royal procession & welcome" },
-            { "time": "9:00 PM", "sub": "ONWARDS", "title": "Varmala", "desc": "Exchange of garlands" },
-            { "time": "10:30 PM", "sub": "ONWARDS", "title": "Pheras & Wedding Feast", "desc": "Sacred vows & celebratory dinner" }
+            { "time": "9:30 AM", "sub": "ONWARDS", "title": "Bhaat", "desc": "Maharaja Agrasen Bhawan" },
+            { "time": "2:30 PM", "sub": "ONWARDS", "title": "Sehra Bandi & Ghodi Chadai", "desc": "Maharaja Agrasen Bhawan, followed by Mandir Visit" },
+            { "time": "6:30 PM", "sub": "ONWARDS", "title": "Baraat Dance, Rath Entry & Ribbon Katai", "desc": "JMD Palace, Rohini" },
+            { "time": "8:00 PM", "sub": "ONWARDS", "title": "Bride Entry & Varmala", "desc": "JMD Palace, Rohini" },
+            { "time": "9:00 PM", "sub": "ONWARDS", "title": "Wedding Dinner, Pheras & Vidaai", "desc": "Per Muhurat • JMD Palace" }
           ]
         }
       ]

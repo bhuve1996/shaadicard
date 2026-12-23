@@ -13,10 +13,20 @@ const THEMES = ['cover', 'day1', 'day2', 'day3'] as const;
 export default function WeddingInvite() {
   const [curtainOpen, setCurtainOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<number>(0);
+  const [revealedEvents, setRevealedEvents] = useState<Record<string, boolean>>({});
   const { isPlaying, startMusic, toggleMusic } = useWeddingAudio();
   const touchStartX = useRef<number | null>(null);
 
+  useEffect(() => {
+    document.body.dataset.theme = THEMES[activeTab] ?? 'cover';
+  }, [activeTab]);
+
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
+    `${wedding.share.whatsappText} ${wedding.share.url}`
+  )}`;
+
   const totalTabs = wedding.days.length + 1;
+  const activeDay = activeTab > 0 ? wedding.days[activeTab - 1] : null;
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -32,16 +42,6 @@ export default function WeddingInvite() {
     touchStartX.current = null;
   };
 
-  useEffect(() => {
-    document.body.dataset.theme = THEMES[activeTab] ?? 'cover';
-  }, [activeTab]);
-
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
-    `${wedding.share.whatsappText} ${wedding.share.url}`
-  )}`;
-
-  const activeDay = activeTab > 0 ? wedding.days[activeTab - 1] : null;
-
   return (
     <>
       <div
@@ -49,12 +49,12 @@ export default function WeddingInvite() {
         aria-hidden="true"
         style={{ position: 'fixed', width: 1, height: 1, opacity: 0, pointerEvents: 'none', bottom: 0, left: 0 }}
       />
+
       <CurtainCover
         open={curtainOpen}
-        onOpen={() => {
-          setCurtainOpen(true);
-          startMusic();
-        }}
+        isPlaying={isPlaying}
+        onOpen={() => setCurtainOpen(true)}
+        onEnableSound={startMusic}
       />
 
       <FloatingBar
@@ -85,36 +85,51 @@ export default function WeddingInvite() {
         </nav>
 
         {activeTab === 0 && (
-          <CoverTab whatsappUrl={whatsappUrl} onViewItinerary={() => setActiveTab(1)} />
+          <CoverTab
+            whatsappUrl={whatsappUrl}
+            onViewItinerary={() => setActiveTab(1)}
+            onReplayIntro={() => setCurtainOpen(false)}
+          />
         )}
 
         {activeDay && (
           <section>
             <div style={{ textAlign: 'center', marginBottom: 14 }}>
-              <span className="day-pill" style={{ background: 'rgba(255,255,255,0.92)', color: '#24060D' }}>
+              <span className="day-pill" style={{ background: 'rgba(255,253,249,0.92)', color: '#3A2447' }}>
                 {activeDay.pill}
               </span>
               {activeDay.id === 'day2' && (
-                <p style={{ fontSize: 12, color: '#F3E3B8', marginTop: 6, letterSpacing: '0.04em' }}>
+                <p style={{ fontSize: 12, color: '#3A2447', fontWeight: 600, marginTop: 6 }}>
                   {activeDay.subtitle}
                 </p>
               )}
             </div>
 
             {activeDay.events.map((ev, eIdx) => {
-              const isDay2 = activeDay.id === 'day2';
-              const variant = isDay2 ? (eIdx === 0 ? 'haldi' : 'ring') : 'heritage';
+              const variant =
+                activeDay.id === 'day1'
+                  ? 'day1'
+                  : activeDay.id === 'day2'
+                  ? eIdx === 0
+                    ? 'haldi'
+                    : 'ring'
+                  : 'day3';
 
               return (
                 <div key={ev.id}>
-                  {isDay2 && eIdx === 1 && (
+                  {activeDay.id === 'day2' && eIdx === 1 && (
                     <div className="day2-timeline-connector">
                       <div className="day2-timeline-line" />
                       <div className="day2-divider">Evening Gala</div>
                       <div className="day2-timeline-line" />
                     </div>
                   )}
-                  <EventCard event={ev} variant={variant} />
+                  <EventCard
+                    event={ev}
+                    variant={variant}
+                    revealed={Boolean(revealedEvents[ev.id])}
+                    onReveal={() => setRevealedEvents((prev) => ({ ...prev, [ev.id]: true }))}
+                  />
                 </div>
               );
             })}

@@ -15,14 +15,14 @@ export default function AppleIcon() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #4A0E1B 0%, #28060E 100%)',
+          background: 'linear-gradient(135deg, #EDE4F5 0%, #D8C7E5 100%)',
           border: '6px solid #D4AF37',
           borderRadius: '36px',
-          color: '#F3E3B8',
+          color: '#3A2447',
           fontFamily: 'serif',
         }}
       >
-        <div style={{ fontSize: 64, fontWeight: 700 }}>B&amp;H</div>
+        <div style={{ fontSize: 64, fontWeight: 700 }}>H&amp;B</div>
       </div>
     ),
     { ...size }
