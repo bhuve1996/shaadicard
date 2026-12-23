@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import wedding from '@/data/wedding.json';
 import { useWeddingAudio } from '@/lib/useWeddingAudio';
 import CurtainCover from '@/components/CurtainCover';
@@ -14,6 +14,23 @@ export default function WeddingInvite() {
   const [curtainOpen, setCurtainOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<number>(0);
   const { isPlaying, startMusic, toggleMusic } = useWeddingAudio();
+  const touchStartX = useRef<number | null>(null);
+
+  const totalTabs = wedding.days.length + 1;
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const diff = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(diff) > 50) {
+      if (diff < 0 && activeTab < totalTabs - 1) setActiveTab((t) => t + 1);
+      if (diff > 0 && activeTab > 0) setActiveTab((t) => t - 1);
+    }
+    touchStartX.current = null;
+  };
 
   useEffect(() => {
     document.body.dataset.theme = THEMES[activeTab] ?? 'cover';
@@ -46,7 +63,7 @@ export default function WeddingInvite() {
         whatsappUrl={whatsappUrl}
       />
 
-      <main className="shell">
+      <main className="shell" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
         <nav className="tabs" role="tablist" aria-label="Wedding Schedule">
           <button
             type="button"

@@ -37,7 +37,7 @@ export default function CurtainCover({ open, onOpen }: CurtainCoverProps) {
           Includes Wedding Music &bull; Best with Sound ON
         </p>
         <button type="button" className="open-btn" onClick={onOpen}>
-          Open Invitation
+          Tap to Open the Book 📖
         </button>
       </div>
     </div>

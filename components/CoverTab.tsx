@@ -10,7 +10,10 @@ interface CoverTabProps {
 
 export default function CoverTab({ whatsappUrl, onViewItinerary }: CoverTabProps) {
   const [copied, setCopied] = useState(false);
+  const [dateRevealed, setDateRevealed] = useState(false);
+  const [pullOffset, setPullOffset] = useState(0);
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, mins: 0, secs: 0 });
+  const dragStartY = { current: null as number | null };
 
   useEffect(() => {
     const target = new Date(wedding.couple.weddingDateISO).getTime();
@@ -64,22 +67,61 @@ export default function CoverTab({ whatsappUrl, onViewItinerary }: CoverTabProps
       <p style={{ fontSize: 12.5, color: '#4B5563', marginTop: 14, lineHeight: 1.55, fontStyle: 'italic' }}>
         {wedding.couple.inviteLine}
       </p>
-      <p style={{ fontSize: 12.5, fontWeight: 700, color: '#7C2D12', marginTop: 8 }}>
-        {wedding.couple.dateRange} &bull; {wedding.couple.city}
-      </p>
 
-      <div className="countdown-grid">
-        {[
-          { label: 'Days', val: countdown.days },
-          { label: 'Hours', val: countdown.hours },
-          { label: 'Mins', val: countdown.mins },
-          { label: 'Secs', val: countdown.secs },
-        ].map((c) => (
-          <div key={c.label} className="countdown-box">
-            <div className="countdown-num">{String(c.val).padStart(2, '0')}</div>
-            <div className="countdown-label">{c.label}</div>
-          </div>
-        ))}
+      <div className="tassel-wrap">
+        <button
+          type="button"
+          className="tassel-btn"
+          style={{ transform: `translateY(${pullOffset}px)` }}
+          aria-expanded={dateRevealed}
+          onClick={() => setDateRevealed((prev) => !prev)}
+          onPointerDown={(e) => {
+            dragStartY.current = e.clientY;
+          }}
+          onPointerMove={(e) => {
+            if (dragStartY.current === null) return;
+            const delta = Math.max(0, Math.min(36, e.clientY - dragStartY.current));
+            setPullOffset(delta);
+            if (delta > 20 && !dateRevealed) {
+              setDateRevealed(true);
+            }
+          }}
+          onPointerUp={() => {
+            dragStartY.current = null;
+            setPullOffset(0);
+          }}
+          onPointerCancel={() => {
+            dragStartY.current = null;
+            setPullOffset(0);
+          }}
+        >
+          <span className="tassel-cord" />
+          <span className="tassel-knot" />
+          <span className="tassel-fringe" />
+        </button>
+        <span className="tassel-hint">
+          {dateRevealed ? '🎀 Save the Dates' : '🎀 Pull or Tap Tassel to Reveal Date'}
+        </span>
+      </div>
+
+      <div className={`date-reveal-panel ${dateRevealed ? 'revealed' : ''}`}>
+        <p style={{ fontSize: 13.5, fontWeight: 700, color: '#7C2D12', marginTop: 8 }}>
+          {wedding.couple.dateRange} &bull; {wedding.couple.city}
+        </p>
+
+        <div className="countdown-grid">
+          {[
+            { label: 'Days', val: countdown.days },
+            { label: 'Hours', val: countdown.hours },
+            { label: 'Mins', val: countdown.mins },
+            { label: 'Secs', val: countdown.secs },
+          ].map((c) => (
+            <div key={c.label} className="countdown-box">
+              <div className="countdown-num">{String(c.val).padStart(2, '0')}</div>
+              <div className="countdown-label">{c.label}</div>
+            </div>
+          ))}
+        </div>
       </div>
 
       <button
