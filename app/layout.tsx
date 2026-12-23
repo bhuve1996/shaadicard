@@ -15,7 +15,7 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-sans',
 });
 
-const ogImageUrl = `${wedding.share.url}/opengraph-image`;
+const ogImageUrl = `${wedding.share.url}/og-cover.jpg`;
 const shareTitle = `${wedding.couple.groomFull} & ${wedding.couple.brideFull} — Wedding Invitation`;
 const shareDescription = `${wedding.couple.dateRange} • ${wedding.couple.city}. ${wedding.couple.blessing} — ${wedding.couple.inviteLine}.`;
 
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         secureUrl: ogImageUrl,
         width: 1200,
         height: 630,
-        type: 'image/png',
+        type: 'image/jpeg',
         alt: `${wedding.couple.monogram} — ${shareTitle}`,
       },
     ],
