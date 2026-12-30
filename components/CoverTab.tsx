@@ -2,14 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 import wedding from '@/data/wedding.json';
+import { COPY, Lang } from '@/lib/i18n';
 
 interface CoverTabProps {
+  lang: Lang;
   whatsappUrl: string;
   onViewItinerary: () => void;
   onReplayIntro: () => void;
 }
 
-export default function CoverTab({ whatsappUrl, onViewItinerary, onReplayIntro }: CoverTabProps) {
+export default function CoverTab({ lang, whatsappUrl, onViewItinerary, onReplayIntro }: CoverTabProps) {
   const [copied, setCopied] = useState(false);
   const [dateRevealed, setDateRevealed] = useState(false);
   const [pullOffset, setPullOffset] = useState(0);
@@ -18,6 +20,8 @@ export default function CoverTab({ whatsappUrl, onViewItinerary, onReplayIntro }
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, mins: 0, secs: 0 });
   const dragStartY = useRef<number | null>(null);
   const didPullRef = useRef(false);
+
+  const t = COPY[lang];
 
   useEffect(() => {
     const target = new Date(wedding.couple.weddingDateISO).getTime();
@@ -68,33 +72,33 @@ export default function CoverTab({ whatsappUrl, onViewItinerary, onReplayIntro }
   return (
     <section className="heritage-card" style={{ textAlign: 'center' }}>
       <div style={{ fontSize: 13, fontWeight: 700, color: '#3A2447', marginBottom: 4 }}>
-        {wedding.couple.invocation}
+        {t.invocation}
       </div>
 
-      <div className="monogram-badge">{wedding.couple.monogram}</div>
+      <div className="monogram-badge">{t.monogram}</div>
 
       <p style={{ fontSize: 11.5, color: '#6B4F6E', fontWeight: 600, letterSpacing: '0.04em' }}>
-        {wedding.couple.blessing}
+        {t.blessing}
       </p>
 
       <div style={{ marginTop: 12 }}>
         <h1 className="serif" style={{ fontSize: 33, color: '#3A2447', lineHeight: 1.15 }}>
-          {wedding.couple.groomFull}
+          {t.groomFull}
         </h1>
-        <p style={{ fontSize: 11.5, color: '#4B4248', marginTop: 2 }}>{wedding.couple.groomParents}</p>
+        <p style={{ fontSize: 11.5, color: '#4B4248', marginTop: 2 }}>{t.groomParents}</p>
 
         <div className="serif" style={{ fontSize: 22, color: '#B08D4A', margin: '5px 0', fontWeight: 700 }}>
           &amp;
         </div>
 
         <h2 className="serif" style={{ fontSize: 33, color: '#3A2447', lineHeight: 1.15 }}>
-          {wedding.couple.brideFull}
+          {t.brideFull}
         </h2>
-        <p style={{ fontSize: 11.5, color: '#4B4248', marginTop: 2 }}>{wedding.couple.brideParents}</p>
+        <p style={{ fontSize: 11.5, color: '#4B4248', marginTop: 2 }}>{t.brideParents}</p>
       </div>
 
       <p style={{ fontSize: 12.5, color: '#4B4248', marginTop: 12, lineHeight: 1.55, fontStyle: 'italic' }}>
-        {wedding.couple.inviteLine}
+        {t.inviteLine}
       </p>
 
       {!dateRevealed && (
@@ -109,7 +113,9 @@ export default function CoverTab({ whatsappUrl, onViewItinerary, onReplayIntro }
             <button
               type="button"
               className={`tassel-btn ${isDragging ? 'dragging' : ''} ${readyToPop ? 'ready' : ''}`}
-              aria-label="Drag and pull down the silk tassel to reveal the wedding date"
+              aria-label={t.cover.pullHint}
+              onTouchStart={(e) => e.stopPropagation()}
+              onTouchEnd={(e) => e.stopPropagation()}
               onPointerDown={(e) => {
                 dragStartY.current = e.clientY;
                 didPullRef.current = false;
@@ -156,10 +162,10 @@ export default function CoverTab({ whatsappUrl, onViewItinerary, onReplayIntro }
           </div>
           <span className="tassel-hint">
             {readyToPop
-              ? '✨ Release Now to Reveal!'
+              ? t.cover.releaseHint
               : pullNudge
-              ? '👇 Hold & Drag Down into the Gold Ring'
-              : '🎀 Drag & Pull Down to Reveal Date'}
+              ? t.cover.nudgeHint
+              : t.cover.pullHint}
           </span>
         </div>
       )}
@@ -167,20 +173,20 @@ export default function CoverTab({ whatsappUrl, onViewItinerary, onReplayIntro }
       <div className={`date-reveal-panel ${dateRevealed ? 'revealed' : ''}`}>
         <div className="date-banner-glow">
           <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B08D4A' }}>
-            Save the Dates
+            {t.cover.saveTheDates}
           </div>
           <p className="serif" style={{ fontSize: 22, fontWeight: 700, color: '#3A2447', marginTop: 2 }}>
-            {wedding.couple.dateRange}
+            {t.dateRange}
           </p>
-          <p style={{ fontSize: 12, fontWeight: 600, color: '#6B4F6E' }}>{wedding.couple.city}</p>
+          <p style={{ fontSize: 12, fontWeight: 600, color: '#6B4F6E' }}>{t.city}</p>
         </div>
 
         <div className="countdown-grid">
           {[
-            { label: 'Days', val: countdown.days },
-            { label: 'Hours', val: countdown.hours },
-            { label: 'Mins', val: countdown.mins },
-            { label: 'Secs', val: countdown.secs },
+            { label: t.cover.days, val: countdown.days },
+            { label: t.cover.hours, val: countdown.hours },
+            { label: t.cover.mins, val: countdown.mins },
+            { label: t.cover.secs, val: countdown.secs },
           ].map((c) => (
             <div key={c.label} className="countdown-box">
               <div className="countdown-num">{String(c.val).padStart(2, '0')}</div>
@@ -195,13 +201,13 @@ export default function CoverTab({ whatsappUrl, onViewItinerary, onReplayIntro }
           style={{ width: '100%', background: '#3A2447', color: '#FFFFFF', padding: '12px' }}
           onClick={onViewItinerary}
         >
-          View Wedding Itinerary &rarr;
+          {t.cover.itineraryBtn}
         </button>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 14, textAlign: 'left', fontSize: 11.5 }}>
         <div style={{ padding: '10px', borderRadius: 12, background: 'rgba(237,228,245,0.65)', border: '1px solid rgba(212,175,55,0.4)' }}>
-          <strong style={{ color: '#3A2447' }}>{wedding.rsvp.groom.label}</strong>
+          <strong style={{ color: '#3A2447' }}>{t.cover.groomRsvpLabel}</strong>
           <br />
           {wedding.rsvp.groom.name}
           <br />
@@ -210,7 +216,7 @@ export default function CoverTab({ whatsappUrl, onViewItinerary, onReplayIntro }
           </a>
         </div>
         <div style={{ padding: '10px', borderRadius: 12, background: 'rgba(237,228,245,0.65)', border: '1px solid rgba(212,175,55,0.4)' }}>
-          <strong style={{ color: '#3A2447' }}>{wedding.rsvp.bride.label}</strong>
+          <strong style={{ color: '#3A2447' }}>{t.cover.brideRsvpLabel}</strong>
           <br />
           {wedding.rsvp.bride.name}
           <br />
@@ -228,7 +234,7 @@ export default function CoverTab({ whatsappUrl, onViewItinerary, onReplayIntro }
           className="btn-block"
           style={{ flex: 1, background: '#15803D', color: '#fff' }}
         >
-          WhatsApp Share
+          {t.cover.whatsappShare}
         </a>
         <button
           type="button"
@@ -241,7 +247,7 @@ export default function CoverTab({ whatsappUrl, onViewItinerary, onReplayIntro }
           }}
           onClick={copyLink}
         >
-          {copied ? 'Copied!' : 'Copy Invite'}
+          {copied ? t.cover.copied : t.cover.copyInvite}
         </button>
         <button
           type="button"
@@ -254,7 +260,7 @@ export default function CoverTab({ whatsappUrl, onViewItinerary, onReplayIntro }
           }}
           onClick={onReplayIntro}
         >
-          Replay Intro
+          {t.cover.replayIntro}
         </button>
       </div>
     </section>

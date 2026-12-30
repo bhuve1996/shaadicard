@@ -1,23 +1,29 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { COPY, Lang } from '@/lib/i18n';
 
 interface CurtainCoverProps {
+  lang: Lang;
   open: boolean;
   isPlaying: boolean;
   onOpen: () => void;
+  onOpenClassic: () => void;
   onEnableSound: () => void;
 }
 
 export default function CurtainCover({
+  lang,
   open,
   isPlaying,
   onOpen,
+  onOpenClassic,
   onEnableSound,
 }: CurtainCoverProps) {
   const [isMobile, setIsMobile] = useState<boolean | null>(null);
   const [showEnterBtn, setShowEnterBtn] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const t = COPY[lang].video;
 
   useEffect(() => {
     const checkViewport = () => {
@@ -28,7 +34,6 @@ export default function CurtainCover({
     return () => window.removeEventListener('resize', checkViewport);
   }, []);
 
-  // Restart video from 0 whenever the cover is re-opened (e.g., Replay Intro)
   useEffect(() => {
     if (!open && videoRef.current) {
       setShowEnterBtn(false);
@@ -37,11 +42,10 @@ export default function CurtainCover({
     }
   }, [open]);
 
-  // Fallback timer in case video autoplay is paused by low-power mode
   useEffect(() => {
     if (open) return;
-    const t = setTimeout(() => setShowEnterBtn(true), 6500);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setShowEnterBtn(true), 6500);
+    return () => clearTimeout(timer);
   }, [open]);
 
   const videoSrc =
@@ -85,16 +89,12 @@ export default function CurtainCover({
             onOpen();
           }}
         >
-          Open Invitation &rarr;
+          {t.open}
         </button>
 
         <div className="video-secondary-row">
-          <button
-            type="button"
-            className="video-chip"
-            onClick={onEnableSound}
-          >
-            {isPlaying ? '♪ Music: ON' : '♪ Tap for Music'}
+          <button type="button" className="video-chip" onClick={onEnableSound}>
+            {isPlaying ? t.musicOn : t.musicTap}
           </button>
           <button
             type="button"
@@ -104,7 +104,10 @@ export default function CurtainCover({
               onOpen();
             }}
           >
-            Skip Intro &rarr;
+            {t.skip}
+          </button>
+          <button type="button" className="video-chip" onClick={onOpenClassic}>
+            {t.classic}
           </button>
         </div>
       </div>

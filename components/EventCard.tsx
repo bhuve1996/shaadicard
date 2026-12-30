@@ -1,22 +1,25 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import wedding from '@/data/wedding.json';
+import { COPY, Lang, LocalizedEvent } from '@/lib/i18n';
 
-export type WeddingEvent = (typeof wedding.days)[number]['events'][number];
+export type WeddingEvent = LocalizedEvent;
 
 interface EventCardProps {
+  lang: Lang;
   event: WeddingEvent;
   variant: 'day1' | 'haldi' | 'ring' | 'day3';
   revealed: boolean;
   onReveal: () => void;
+  onOpenDetailed: () => void;
 }
 
-export default function EventCard({ event, variant, revealed, onReveal }: EventCardProps) {
+export default function EventCard({ lang, event, variant, revealed, onReveal, onOpenDetailed }: EventCardProps) {
   const isDay1 = variant === 'day1';
   const isHaldi = variant === 'haldi';
   const isRing = variant === 'ring';
   const isDay3 = variant === 'day3';
+  const t = COPY[lang].event;
 
   const cardClass = isDay1
     ? 'day1-card'
@@ -39,7 +42,6 @@ export default function EventCard({ event, variant, revealed, onReveal }: EventC
     const w = (canvas.width = canvas.offsetWidth || 380);
     const h = (canvas.height = canvas.offsetHeight || 280);
 
-    // Rich multi-stop metallic gold/lavender foil base
     const grad = ctx.createLinearGradient(0, 0, w, h);
     if (isRing) {
       grad.addColorStop(0, '#2C153B');
@@ -59,7 +61,6 @@ export default function EventCard({ event, variant, revealed, onReveal }: EventC
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // Brushed foil texture lines
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
     ctx.lineWidth = 1;
     for (let i = -h; i < w + h; i += 10) {
@@ -69,25 +70,23 @@ export default function EventCard({ event, variant, revealed, onReveal }: EventC
       ctx.stroke();
     }
 
-    // Inner ornamental filigree frame
     ctx.strokeStyle = isRing ? 'rgba(230, 201, 138, 0.6)' : 'rgba(58, 36, 71, 0.35)';
     ctx.lineWidth = 1.5;
     ctx.strokeRect(12, 12, w - 24, h - 24);
 
-    // Embossed H & B watermark & prompt
     ctx.fillStyle = isRing ? 'rgba(230, 201, 138, 0.2)' : 'rgba(58, 36, 71, 0.12)';
     ctx.font = 'bold 42px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText('H & B', w / 2, h / 2 - 14);
 
     ctx.fillStyle = isRing ? '#FFFDF9' : '#3A2447';
-    ctx.font = 'bold 15px Georgia, serif';
-    ctx.fillText('✨ Scratch Foil to Unveil ✨', w / 2, h / 2 + 18);
+    ctx.font = 'bold 14.5px Georgia, serif';
+    ctx.fillText(t.scratchTitle, w / 2, h / 2 + 18);
 
     ctx.font = '600 11px sans-serif';
     ctx.fillStyle = isRing ? '#E6C98A' : '#56326B';
-    ctx.fillText('Timings • Dress Code • Venue', w / 2, h / 2 + 38);
-  }, [revealed, isRing, isHaldi]);
+    ctx.fillText(t.scratchSub, w / 2, h / 2 + 38);
+  }, [revealed, isRing, isHaldi, t.scratchTitle, t.scratchSub]);
 
   const spawnSparkles = (x?: number, y?: number, count = 12) => {
     for (let i = 0; i < count; i++) {
@@ -115,7 +114,7 @@ export default function EventCard({ event, variant, revealed, onReveal }: EventC
   const checkCoverage = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
     const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     let cleared = 0;
-    const step = 16; // sample every 4th pixel for fast coverage check
+    const step = 16;
     for (let i = 3; i < data.length; i += step) {
       if (data[i] < 128) cleared++;
     }
@@ -228,6 +227,9 @@ export default function EventCard({ event, variant, revealed, onReveal }: EventC
           <canvas
             ref={canvasRef}
             className="event-scratch-canvas"
+            onTouchStart={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
+            onTouchEnd={(e) => e.stopPropagation()}
             onPointerDown={(e) => {
               drawingRef.current = true;
               e.currentTarget.setPointerCapture(e.pointerId);
@@ -244,7 +246,7 @@ export default function EventCard({ event, variant, revealed, onReveal }: EventC
             }}
           />
           <button type="button" className="scratch-quick-btn" onClick={triggerReveal}>
-            Tap to Unveil ✨
+            {t.unveilTap}
           </button>
         </div>
 
@@ -285,7 +287,7 @@ export default function EventCard({ event, variant, revealed, onReveal }: EventC
             }}
           >
             <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em' }}>
-              Dress Code
+              {t.dressCode}
             </span>
             <span style={{ fontSize: 11.5, fontWeight: 700 }}>{event.dressCode.join(' • ')}</span>
           </div>
@@ -307,7 +309,7 @@ export default function EventCard({ event, variant, revealed, onReveal }: EventC
                 color: isRing ? '#1F2A44' : '#FFFFFF',
               }}
             >
-              Maps
+              {t.maps}
             </a>
             <a
               href={event.gcalUrl}
@@ -320,7 +322,7 @@ export default function EventCard({ event, variant, revealed, onReveal }: EventC
                 border: isRing ? '1px solid rgba(255,255,255,0.35)' : '1px solid rgba(58,36,71,0.25)',
               }}
             >
-              Google Cal
+              {t.gcal}
             </a>
             <button
               type="button"
@@ -332,9 +334,27 @@ export default function EventCard({ event, variant, revealed, onReveal }: EventC
               }}
               onClick={downloadICS}
             >
-              .ics File
+              {t.ics}
             </button>
           </div>
+
+          {event.detailedSchedule && event.detailedSchedule.length > 0 && (
+            <button
+              type="button"
+              className="btn-block"
+              style={{
+                width: '100%',
+                marginTop: 10,
+                background: isRing ? 'rgba(230,218,242,0.14)' : 'rgba(58,36,71,0.08)',
+                color: isRing ? '#E6C98A' : '#3A2447',
+                border: isRing ? '1px solid rgba(230,201,138,0.45)' : '1px solid rgba(212,175,55,0.5)',
+                padding: '10px',
+              }}
+              onClick={onOpenDetailed}
+            >
+              {t.detailedBtn}
+            </button>
+          )}
         </div>
       </div>
     </div>
